@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lingko Coffe | Citarasa Kopi Colol & Warisan Budaya Manggarai</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Aksen Etnik) & Plus Jakarta Sans (Modern Kontemporer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Navigasi & Media Sosial di Footer -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Konfigurasi Tema Warna Earthy Tones Premium -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'songke-black': '#111111',   /* Hitam charcoal pekat kain Songke */
+                        'espresso-dark': '#2A1A12',  /* Cokelat espresso hangat premium */
+                        'espresso-warm': '#493124',  /* Cokelat hangat pendukung */
+                        'cream-soft': '#FDFCF7',     /* Krem lembut premium */
+                        'cream-dark': '#F3ECE0',     /* Krem gelap untuk batas elemen */
+                        'turmeric-gold': '#D99B26',  /* Kuning kunyit / emas elegan */
+                        'gold-bright': '#F4C351',    /* Emas cerah untuk highlight kontras */
+                    },
+                    fontFamily: {
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'serif': ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Tekstur garis mikro geometris yang menyerupai jalinan serat anyaman kain Songke Manggarai */
+        .bg-songke-pattern {
+            background-image: linear-gradient(rgba(217, 155, 38, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(217, 155, 38, 0.02) 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-cream-soft text-songke-black antialiased overflow-x-hidden">
+
+    <!-- 1. NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-songke-black/95 text-cream-soft border-b border-turmeric-gold/20 shadow-xl backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Perusahaan -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="font-serif text-2xl font-black tracking-widest text-cream-soft hover:text-turmeric-gold transition-colors duration-300">
+                        LINGKO<span class="text-turmeric-gold">COFFE</span>
+                    </a>
+                </div>
+                
+                <!-- Menu Navigasi Desktop -->
+                <div class="hidden md:flex space-x-10 font-semibold text-xs tracking-widest uppercase">
+                    <a href="#home" class="text-turmeric-gold hover:text-cream-soft transition-colors duration-300">Home</a>
+                    <a href="#filosofi" class="text-cream-soft/80 hover:text-turmeric-gold transition-colors duration-300">Filosofi</a>
+                    <a href="#menu" class="text-cream-soft/80 hover:text-turmeric-gold transition-colors duration-300">Menu</a>
+                    <a href="#kontak" class="text-cream-soft/80 hover:text-turmeric-gold transition-colors duration-300">Kontak</a>
+                </div>
+
+                <!-- Tombol CTA Desktop -->
+                <div class="hidden md:block">
+                    <a href="#menu" class="inline-block bg-transparent text-turmeric-gold border border-turmeric-gold/40 px-6 py-2.5 rounded-sm text-xs font-bold tracking-widest uppercase hover:bg-turmeric-gold hover:text-songke-black transition-all duration-300 shadow-md">
+                        Pesan Sekarang
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile (Hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-toggle" class="text-cream-soft focus:outline-none hover:text-turmeric-gold transition-colors" aria-label="Toggle Menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laci Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-songke-black border-t border-turmeric-gold/20 px-4 pt-4 pb-8 space-y-4 font-semibold text-xs tracking-widest uppercase">
+            <a href="#home" class="block px-3 py-2.5 text-turmeric-gold border-b border-white/5">Home</a>
+            <a href="#filosofi" class="block px-3 py-2.5 text-cream-soft/80 hover:text-turmeric-gold border-b border-white/5">Filosofi</a>
+            <a href="#menu" class="block px-3 py-2.5 text-cream-soft/80 hover:text-turmeric-gold border-b border-white/5">Menu</a>
+            <a href="#kontak" class="block px-3 py-2.5 text-cream-soft/80 hover:text-turmeric-gold border-b border-white/5">Kontak</a>
+            <a href="#menu" class="block text-center bg-turmeric-gold text-songke-black py-3 mt-6 font-bold rounded-sm shadow-lg">Pesan Sekarang</a>
+        </div>
+    </nav>
+
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative bg-songke-black min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden">
+        <!-- Foto Latar Belakang Kebun Kopi Estetik (Placeholder Premium) -->
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-luminosity">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1600" alt="Lembah Kopi Pegunungan Flores Manggarai" class="w-full h-full object-cover">
+        </div>
+        <!-- Gradasi Kegelapan (Dark Overlay Layer) -->
+        <div class="absolute inset-0 bg-gradient-to-t from-songke-black via-songke-black/60 to-songke-black/90 z-10"></div>
+
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-20 space-y-8 py-16">
+            <!-- Judul Utama Halaman -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-cream-soft font-black leading-tight tracking-wide">
+                Lingko Coffe: Citarasa Kopi Colol & <span class="text-turmeric-gold italic font-normal">Kehangatan</span> Manggarai
+            </h1>
+            
+            <!-- Elemen Visual Pepatah Adat Tradisional Manggarai -->
+            <div class="max-w-3xl mx-auto py-6 px-6 border-l-2 border-r-2 border-turmeric-gold/30 bg-espresso-dark/40 backdrop-blur-sm my-6 rounded-sm">
+                <p class="font-serif text-xl sm:text-2xl text-gold-bright italic tracking-wide">
+                    "Mai ite lami di'a kopi, ta'ong ndeng weki."
+                </p>
+                <p class="text-cream-soft/60 text-xs sm:text-sm font-light tracking-widest uppercase mt-3 leading-relaxed">
+                    Artinya: Mari kita menikmati kopi dengan baik, untuk menyegarkan badan yang lelah.<br>
+                    <span class="text-turmeric-gold/80 font-normal lowercase italic text-[11px] sm:text-xs tracking-normal">— Sebuah ajakan penuh hormat kepada pengunjung untuk melepas lelah, bersantai, dan memulihkan energi dengan kebaikan secangkir kopi —</span>
+                </p>
+            </div>
+
+            <!-- Tombol CTA Utama -->
+            <div class="pt-2">
+                <a href="#menu" class="inline-flex items-center gap-3 bg-espresso-dark text-cream-soft border border-turmeric-gold/40 px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-turmeric-gold hover:text-songke-black transition-all duration-300 shadow-2xl group rounded-sm">
+                    Jelajahi Rasa <i class="fa-solid fa-arrow-right-long text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Aksen Batas Bawah Garis Emas Sempurna -->
+        <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-turmeric-gold via-gold-bright to-turmeric-gold opacity-40 z-20"></div>
+    </section>
+
+
+    <!-- 3. FILOSOFI LINGKO & LODOK (ABOUT SECTION) -->
+    <section id="filosofi" class="py-28 bg-songke-black text-cream-soft relative overflow-hidden bg-songke-pattern border-b border-espresso-dark">
+        <!-- Vektor SVG Pola Geometris Halus Menyerupai Struktur Sawah Lodok -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none z-0">
+            <svg width="900" height="900" viewBox="0 0 200 200" class="text-gold-bright">
+                <circle cx="100" cy="100" r="15" stroke="currentColor" stroke-width="0.3" fill="none"/>
+                <circle cx="100" cy="100" r="35" stroke="currentColor" stroke-width="0.3" fill="none"/>
+                <circle cx="100" cy="100" r="55" stroke="currentColor" stroke-width="0.3" fill="none"/>
+                <circle cx="100" cy="100" r="75" stroke="currentColor" stroke-width="0.3" fill="none"/>
+                <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.3" fill="none"/>
+                <line x1="100" y1="5" x2="100" y2="195" stroke="currentColor" stroke-width="0.3" />
+                <line x1="5" y1="100" x2="195" y2="100" stroke="currentColor" stroke-width="0.3" />
+                <line x1="32.82" y1="32.82" x2="167.18" y2="167.18" stroke="currentColor" stroke-width="0.3" />
+                <line x1="167.18" y1="32.82" x2="32.82" y2="167.18" stroke="currentColor" stroke-width="0.3" />
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Narasi Esensi Budaya -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <div class="flex items-center space-x-3 text-turmeric-gold">
+                        <span class="h-[1px] w-10 bg-turmeric-gold"></span>
+                        <span class="text-xs uppercase tracking-widest font-bold">Filosofi & Kebudayaan</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide leading-tight">
+                        Merajut Cerita di Pusat <br>Lingkaran Kebersamaan
+                    </h2>
+                    <p class="text-cream-soft/80 font-light leading-relaxed text-sm sm:text-base">
+                        Nama <strong class="text-turmeric-gold font-medium">"Lingko"</strong> terinspirasi secara mendalam dari sistem pembagian lahan sawah komunal berbentuk jaring laba-laba (<span class="italic text-gold-bright">Lodok</span>) di Manggarai, Flores, NTT. Struktur pembagian adat ini ditarik secara adil dari sebuah pusat lingkaran sakral tengah yang melambangkan asas kebersamaan, keadilan, dan pusat denyut nadi kehidupan.
+                    </p>
+                    <p class="text-cream-soft/80 font-light leading-relaxed text-sm sm:text-base">
+                        Sama seperti filosofi luhur tersebut, Lingko Coffe hadir sebagai ruang komunal modern. Sebuah wadah berkumpul yang hangat tempat kita menyatukan perbedaan, bertukar ide, dan merajut jalinan cerita lewat kehangatan secangkir kopi.
+                    </p>
+                </div>
+
+                <!-- Komponen Desain Kartu Nilai Tradisi -->
+                <div class="lg:col-span-5 bg-espresso-dark/70 p-8 sm:p-12 border border-turmeric-gold/20 rounded-sm shadow-2xl relative">
+                    <div class="absolute -top-3 left-8 bg-turmeric-gold text-songke-black text-[10px] uppercase font-extrabold tracking-widest px-3 py-1">
+                        Esensi Tradisi
+                    </div>
+                    <h3 class="font-serif text-2xl text-gold-bright italic mb-4">"Rame Cama"</h3>
+                    <p class="text-xs text-cream-soft/70 leading-relaxed font-light mb-6">
+                        Tradisi kumpul bersama kerabat dalam kultur Manggarai untuk mensyukuri berkat kehidupan dan mempererat silaturahmi secara harmonis.
+                    </p>
+                    <div class="border-t border-cream-soft/10 pt-4 flex justify-between text-[10px] text-turmeric-gold font-bold tracking-widest uppercase">
+                        <span>Kebersamaan</span>
+                        <span>&bull;</span>
+                        <span>Keadilan</span>
+                        <span>&bull;</span>
+                        <span>Harmoni</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. MENU UNGGULAN (FLORES HERITAGE & COMPLEMENTS) -->
+    <section id="menu" class="py-28 bg-cream-soft text-songke-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-espresso-warm">Kurasi Rasa Autentik</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide">Menu Unggulan</h2>
+                <div class="w-16 h-[1px] bg-turmeric-gold mx-auto"></div>
+                <p class="text-songke-black/60 text-xs sm:text-sm font-light">Eksplorasi kopi pusaka asli daerah Flores dan pilihan hidangan pendamping yang akurat.</p>
+            </div>
+
+            <!-- Grid Konten Produk (5 Menu Akurat & Relevan) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Menu 1: Kopi Hitam Arabika Colol -->
+                <div class="bg-white p-5 border border-espresso-warm/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between rounded-sm group">
+                    <div>
+                        <div class="aspect-[4/3] bg-songke-black overflow-hidden relative rounded-sm mb-5 shadow-md">
+                            <img src="Arabika Colol.png" alt="Kopi Hitam Arabika Colol" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <span class="absolute top-3 left-3 bg-espresso-dark text-cream-soft text-[9px] font-bold tracking-widest uppercase px-2 py-1 border border-turmeric-gold/20">Heritage</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-espresso-dark group-hover:text-turmeric-gold transition-colors duration-300">Kopi Hitam Arabika Colol</h3>
+                        <p class="text-xs text-songke-black/70 font-light leading-relaxed mt-2 mb-6">
+                            Kopi legendaris Manggarai dengan aroma rempah and notes cokelat yang khas. Dipanen dari biji pilihan kawasan perkebunan tua lembah Colol.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-cream-dark">
+                        <span class="font-serif font-bold text-espresso-warm text-sm tracking-wide">Rp 28.000</span>
+                        <button onclick="prosesTransaksi('Kopi Hitam Arabika Colol')" class="bg-songke-black text-cream-soft text-[10px] font-bold tracking-widest uppercase px-6 py-2.5 hover:bg-turmeric-gold hover:text-songke-black transition-colors duration-300 rounded-sm">
+                            Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu 2: Kopi Juria Tradisional -->
+                <div class="bg-white p-5 border border-espresso-warm/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between rounded-sm group">
+                    <div>
+                        <div class="aspect-[4/3] bg-songke-black overflow-hidden relative rounded-sm mb-5 shadow-md">
+                            <img src="Juria Tradisional.png" alt="Kopi Juria Tradisional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <span class="absolute top-3 left-3 bg-turmeric-gold text-songke-black text-[9px] font-bold tracking-widest uppercase px-2 py-1">Langka</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-espresso-dark group-hover:text-turmeric-gold transition-colors duration-300">Kopi Juria Tradisional</h3>
+                        <p class="text-xs text-songke-black/70 font-light leading-relaxed mt-2 mb-6">
+                            Kopi langka dengan cita rasa warisan leluhur yang pekat dan berkarakter kuat. Menawarkan kepuasan bodi tebal alami yang khas bagi penikmat rasa sejati.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-cream-dark">
+                        <span class="font-serif font-bold text-espresso-warm text-sm tracking-wide">Rp 35.000</span>
+                        <button onclick="prosesTransaksi('Kopi Juria Tradisional')" class="bg-songke-black text-cream-soft text-[10px] font-bold tracking-widest uppercase px-6 py-2.5 hover:bg-turmeric-gold hover:text-songke-black transition-colors duration-300 rounded-sm">
+                            Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu 3: Kopi Robusta Flores -->
+                <div class="bg-white p-5 border border-espresso-warm/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between rounded-sm group">
+                    <div>
+                        <div class="aspect-[4/3] bg-songke-black overflow-hidden relative rounded-sm mb-5 shadow-md">
+                            <img src="Robusta Flores.png" alt="Kopi Robusta Flores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <span class="absolute top-3 left-3 bg-espresso-dark text-cream-soft text-[9px] font-bold tracking-widest uppercase px-2 py-1 border border-turmeric-gold/20">Lokal Pilihan</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-espresso-dark group-hover:text-turmeric-gold transition-colors duration-300">Kopi Robusta Flores</h3>
+                        <p class="text-xs text-songke-black/70 font-light leading-relaxed mt-2 mb-6">
+                            Kopi robusta lokal pilihan dengan body yang tebal and tingkat keasaman rendah, diproses dari komoditas biji kopi optimal tanah vulkanik Flores.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-cream-dark">
+                        <span class="font-serif font-bold text-espresso-warm text-sm tracking-wide">Rp 22.000</span>
+                        <button onclick="prosesTransaksi('Kopi Robusta Flores')" class="bg-songke-black text-cream-soft text-[10px] font-bold tracking-widest uppercase px-6 py-2.5 hover:bg-turmeric-gold hover:text-songke-black transition-colors duration-300 rounded-sm">
+                            Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu 4: Kopi Susu Gula Aren Lingko -->
+                <div class="bg-white p-5 border border-espresso-warm/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between rounded-sm group">
+                    <div>
+                        <div class="aspect-[4/3] bg-songke-black overflow-hidden relative rounded-sm mb-5 shadow-md">
+                            <img src="Kopi Susu Gula Aren Lingko.png" alt="Kopi Susu Gula Aren Lingko" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <span class="absolute top-3 left-3 bg-espresso-dark text-cream-soft text-[9px] font-bold tracking-widest uppercase px-2 py-1 border border-turmeric-gold/20">Favorit</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-espresso-dark group-hover:text-turmeric-gold transition-colors duration-300">Kopi Susu Gula Aren Lingko</h3>
+                        <p class="text-xs text-songke-black/70 font-light leading-relaxed mt-2 mb-6">
+                            Perpaduan espresso Flores yang kuat dengan kelembutan susu segar murni serta manisnya aren lokal pilihan yang memanjakan lidah.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-cream-dark">
+                        <span class="font-serif font-bold text-espresso-warm text-sm tracking-wide">Rp 25.000</span>
+                        <button onclick="prosesTransaksi('Kopi Susu Gula Aren Lingko')" class="bg-songke-black text-cream-soft text-[10px] font-bold tracking-widest uppercase px-6 py-2.5 hover:bg-turmeric-gold hover:text-songke-black transition-colors duration-300 rounded-sm">
+                            Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu 5: Croissant Butter Klasik -->
+                <div class="bg-white p-5 border border-espresso-warm/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between rounded-sm group">
+                    <div>
+                        <div class="aspect-[4/3] bg-songke-black overflow-hidden relative rounded-sm mb-5 shadow-md">
+                            <img src="Croissant Butter Klasik.png" alt="Croissant Butter Klasik" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <span class="absolute top-3 left-3 bg-espresso-warm text-cream-soft text-[9px] font-bold tracking-widest uppercase px-2 py-1">Kudapan</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-espresso-dark group-hover:text-turmeric-gold transition-colors duration-300">Croissant Butter Klasik</h3>
+                        <p class="text-xs text-songke-black/70 font-light leading-relaxed mt-2 mb-6">
+                            Pastry renyah berlapis mentega murni berkualitas premium. Menjadi hidangan pendamping sempurna untuk kehangatan cangkir kopi pilihanmu.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-cream-dark">
+                        <span class="font-serif font-bold text-espresso-warm text-sm tracking-wide">Rp 24.000</span>
+                        <button onclick="prosesTransaksi('Croissant Butter Klasik')" class="bg-songke-black text-cream-soft text-[10px] font-bold tracking-widest uppercase px-6 py-2.5 hover:bg-turmeric-gold hover:text-songke-black transition-colors duration-300 rounded-sm">
+                            Pesan
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. FOOTER -->
+    <footer id="kontak" class="bg-songke-black text-cream-soft pt-20 pb-10 border-t border-turmeric-gold/20 bg-songke-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Sapaan Hangat Daerah Tradisional -->
+            <div class="text-center pb-12 border-b border-white/10 mb-16">
+                <h3 class="font-serif text-2xl sm:text-4xl font-bold text-gold-bright italic tracking-wide">
+                    "Tabe Rai! Mai ite lami di'a kopi."
+                </h3>
+                <p class="text-[10px] sm:text-xs text-cream-soft/50 tracking-widest uppercase font-light mt-3">
+                    (Salam hangat! Mari kita nikmati bersama nikmatnya kopi)
+                </p>
+            </div>
+
+            <!-- Grid Data Informasi Footer -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left mb-16">
+                
+                <!-- Info Jam Kerja Operasional -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold tracking-widest uppercase text-turmeric-gold">Jam Operasional</h4>
+                    <div class="w-8 h-[1px] bg-turmeric-gold/40 mx-auto md:mx-0"></div>
+                    <ul class="text-xs text-cream-soft/70 space-y-2.5 font-light tracking-wide">
+                        <li class="flex justify-between max-w-[260px] mx-auto md:mx-0 border-b border-white/5 pb-1"><span>Senin - Jumat</span> <span class="text-cream-soft font-normal">09:00 - 22:00 WITA</span></li>
+                        <li class="flex justify-between max-w-[260px] mx-auto md:mx-0 border-b border-white/5 pb-1"><span>Sabtu - Minggu</span> <span class="text-cream-soft font-normal">08:00 - 23:00 WITA</span></li>
+                    </ul>
+                </div>
+
+                <!-- Info Alamat Fisik Kedai (Tautan Aktif Google Maps) -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold tracking-widest uppercase text-turmeric-gold">Alamat Kedai</h4>
+                    <div class="w-8 h-[1px] bg-turmeric-gold/40 mx-auto md:mx-0"></div>
+                    <a href="https://maps.app.goo.gl/xBMQhvUo5vxmHRMz8?g_st=aw" target="_blank" class="block text-xs text-cream-soft/70 font-light tracking-wide leading-relaxed max-w-xs mx-auto md:mx-0 hover:text-gold-bright transition-colors duration-300">
+                        <i class="fa-solid fa-location-dot mr-2 text-turmeric-gold"></i> Jl.Hatta no 22 Lawir-Ruteng
+                        <span class="block text-[10px] text-turmeric-gold/60 italic mt-1 font-normal">(Klik untuk buka peta)</span>
+                    </a>
+                    <p class="text-xs text-cream-soft/70 font-light pt-1">
+                        <i class="fa-solid fa-phone mr-2 text-turmeric-gold"></i> WhatsApp: <span class="text-cream-soft">0821-9596-8831</span>
+                    </p>
+                </div>
+
+                <!-- Media Sosial & Visi Brand -->
+                <div class="space-y-4 md:text-right">
+                    <h4 class="font-serif text-xl font-extrabold tracking-widest text-cream-soft uppercase">LINGKO<span class="text-turmeric-gold">.</span></h4>
+                    <p class="text-xs text-cream-soft/60 font-light leading-relaxed max-w-xs md:ml-auto">
+                        Titik temu kebersamaan hangat, menjaga kelestarian tradisi, serta merayakan warisan harmoni rasa secara beradab.
+                    </p>
+                    <div class="flex justify-center md:justify-end space-x-4 pt-2">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-turmeric-gold flex items-center justify-center text-cream-soft hover:text-songke-black transition-all duration-300 text-xs shadow-md" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-turmeric-gold flex items-center justify-center text-cream-soft hover:text-songke-black transition-all duration-300 text-xs shadow-md" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-turmeric-gold flex items-center justify-center text-cream-soft hover:text-songke-black transition-all duration-300 text-xs shadow-md" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Hak Cipta Hak Milik -->
+            <div class="pt-8 border-t border-white/5 text-center text-[10px] text-cream-soft/40 tracking-widest uppercase font-light">
+                <p>&copy; 2026 Lingko Coffe. Semua Hak Dilindungi. Menjaga Tradisi Mengalirkan Harmoni Rasa.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- 5. INTEGRASI SISTEM PEMESANAN & LOGIKA JAVASCRIPT -->
+    <script>
+        // Variabel central nomor tujuan utama di balik layar (format internasional tanpa spasi/simbol)
+        const CENTRAL_WA_NUMBER = "6282195968831";
+
+        /**
+         * Mengarahkan transaksi langsung ke API WhatsApp dengan pesan otomatis ter-encode aman
+         * @param {string} namaMenu - Judul produk kuliner yang dipilih oleh pembeli
+         */
+        function prosesTransaksi(namaMenu) {
+            // Konstruksi teks string sesuai kriteria regulasi pemesanan
+            const formatPesan = `Halo Lingko Coffe, saya ingin memesan produk ${namaMenu}`;
+            
+            // Konversi teks string agar kompatibel dengan protokol tautan URL (URL-Safe Encode)
+            const encodedText = encodeURIComponent(formatPesan);
+            
+            // Penggabungan endpoint tujuan WhatsApp API
+            const tautanAkhir = `https://wa.me/${CENTRAL_WA_NUMBER}?text=${encodedText}`;
+            
+            // Eksekusi pemesanan dengan membuka tab browser baru secara otomatis
+            window.open(tautanAkhir, '_blank');
+        }
+
+        // =============================================================
+        // LOGIKA INTERAKTIF DRAWER NAVIGATION BAR (MOBILE SCREEN)
+        // =============================================================
+        const btnToggleMenu = document.getElementById('mobile-menu-toggle');
+        const laciMenuMobile = document.getElementById('mobile-menu');
+        const ikonToggler = document.getElementById('menu-icon');
+
+        btnToggleMenu.addEventListener('click', () => {
+            laciMenuMobile.classList.toggle('hidden');
+            
+            if (laciMenuMobile.classList.contains('hidden')) {
+                ikonToggler.classList.remove('fa-xmark');
+                ikonToggler.classList.add('fa-bars');
+            } else {
+                ikonToggler.classList.remove('fa-bars');
+                ikonToggler.classList.add('fa-xmark');
+            }
+        });
+
+        // Menutup otomatis laci menu mobile saat salah satu tautan internal diklik
+        const tautanNavMobile = laciMenuMobile.querySelectorAll('a');
+        tautanNavMobile.forEach(link => {
+            link.addEventListener('click', () => {
+                laciMenuMobile.classList.add('hidden');
+                ikonToggler.classList.remove('fa-xmark');
+                ikonToggler.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
